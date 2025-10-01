@@ -77,7 +77,7 @@ install_phpmyadmin() {
 /* Server: MariaDB [1] */
 \$i++;
 \$cfg['Servers'][\$i]['verbose'] = 'MariaDB';
-\$cfg['Servers'][\$i]['host'] = '${SERVER_IP}';
+\$cfg['Servers'][\$i]['host'] = 'localhost';
 \$cfg['Servers'][\$i]['port'] = '';
 \$cfg['Servers'][\$i]['socket'] = '';
 \$cfg['Servers'][\$i]['auth_type'] = 'cookie';
