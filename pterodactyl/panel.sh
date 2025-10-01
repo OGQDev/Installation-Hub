@@ -56,7 +56,7 @@ install_panel() {
     # Database setup
     DB_PASSWORD=$(generate_password)
     PANELDB_PASSWORD=$(generate_password)
-    mysql -u root <<< "CREATE USER 'pterodactyl'@'127.0.0.1' IDENTIFIED BY '$DB_PASSWORD'; CREATE USER 'paneldb'@'%' IDENTIFIED BY '$PANELDB_PASSWORD'; CREATE DATABASE panel; GRANT ALL PRIVILEGES ON panel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION; GRANT ALL PRIVILEGES ON *.* TO 'paneldb'@'%' WITH GRANT OPTION; FLUSH PRIVILEGES;" || { print_error "Database setup failed"; exit 1; }
+    mysql -u root <<< "CREATE USER 'pterodactyl'@'127.0.0.1' IDENTIFIED BY '$DB_PASSWORD'; CREATE USER 'admin'@'%' IDENTIFIED BY '$PANELDB_PASSWORD'; CREATE DATABASE panel; GRANT ALL PRIVILEGES ON panel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION; GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION; FLUSH PRIVILEGES;" || { print_error "Database setup failed"; exit 1; }
     print_success "Database configured - Save passwords: DB: $DB_PASSWORD | Remote: $PANELDB_PASSWORD"
     
     # Panel configuration
@@ -227,7 +227,7 @@ DOMAIN=\"$DOMAIN\""
     print_info "Admin Password: $ADMIN_PASSWORD"
     echo ""
     print_info "=== DATABASE INFO ==="
-    print_info "Remote DB User: paneldb"
+    print_info "Remote DB User: admin"
     print_info "Remote DB Password: $PANELDB_PASSWORD"
     echo ""
     print_warning "Save these credentials securely!"
